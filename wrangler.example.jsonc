@@ -1,0 +1,32 @@
+/**
+ * Wrangler configuration template. Copy to `wrangler.jsonc`.
+ *
+ * Secret (NOT stored here — set with `wrangler secret put`):
+ *   - MCP_AUTH_TOKEN   Static bearer token the MCP client must send.
+ *                      Generate with: openssl rand -hex 32
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "foodsdictionary-mcp-server",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-03-10",
+	"compatibility_flags": ["nodejs_compat"],
+	"migrations": [
+		{
+			"new_sqlite_classes": ["MyMCP"],
+			"tag": "v1"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"class_name": "MyMCP",
+				"name": "MCP_OBJECT"
+			}
+		]
+	},
+	"observability": {
+		"enabled": true
+	},
+	"workers_dev": true
+}

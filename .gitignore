@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.tmp
+.fd_token.tmp
+dist/
+*.log
+.DS_Store

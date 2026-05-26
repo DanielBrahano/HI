@@ -1,0 +1,50 @@
+/**
+ * Wrangler configuration for the FoodsDictionary MCP server.
+ *
+ * Secret (NOT stored here — set with `wrangler secret put`):
+ *   - MCP_AUTH_TOKEN   Static bearer token the MCP client must send.
+ *                      Generate with: openssl rand -hex 32
+ *
+ * No other secrets: this server reads a public website (foodsdictionary.co.il),
+ * so there are no account credentials to configure.
+ *
+ * For more details: https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "foodsdictionary-mcp-server",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-03-10",
+	"compatibility_flags": ["nodejs_compat"],
+	"migrations": [
+		{
+			"new_sqlite_classes": ["MyMCP"],
+			"tag": "v1"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"class_name": "MyMCP",
+				"name": "MCP_OBJECT"
+			}
+		]
+	},
+	"observability": {
+		"enabled": true
+	},
+	"workers_dev": true,
+	"env": {
+		"dev": {
+			"name": "foodsdictionary-mcp-server-dev",
+			"durable_objects": {
+				"bindings": [
+					{
+						"class_name": "MyMCP",
+						"name": "MCP_OBJECT"
+					}
+				]
+			}
+		}
+	}
+}
